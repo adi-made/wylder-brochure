@@ -251,12 +251,13 @@ blockquote cite{display:block;font-style:normal;margin-top:4cqw;color:var(--red)
 
 /* ---------- design polish, round 2 ---------- */
 /* tables: labels in Globe Gothic so they read at phone size, rows share the free height */
-.pad>.rows{flex:1;display:flex;flex-direction:column;max-height:calc(74cqw + 8vh)}
+.pad>.rows,.pricing{flex:1;display:flex;flex-direction:column;max-height:calc(74cqw + 8vh)}
+.pricing .rows{flex:1;display:flex;flex-direction:column}
 .row{flex:1;align-items:center}
 .row>div{font-family:'Globe Gothic',sans-serif;font-weight:700;font-size:calc(max(14.5px,3.5cqw)*var(--fit,1));letter-spacing:.02em}
 .row small{letter-spacing:0}
 .row b{font-size:calc(max(16px,4.6cqw)*var(--fit,1))}
-.rows+.rate,.rows+.small{margin-top:auto}
+.pricing+.rate,.rows+.rate,.rows+.small{margin-top:auto}
 
 /* photo pages: two pictures side by side, one wide, so nothing is cut to a strip */
 .pair{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr) auto auto/1fr 1fr;gap:0 4cqw}
@@ -293,3 +294,20 @@ blockquote{font-size:calc(7cqw*var(--fit,1));line-height:1.16}
 #ask .pill{background:var(--red);color:#000}
 #ask .pill:hover{background:var(--cream);border-color:var(--cream)}
 .sitepic~.imp{letter-spacing:.1em;white-space:nowrap}
+
+/* currencies: a vertical list on the left of the table. Point at one and its prices come out.
+   Upright phones keep the row on top, where the table needs the full width. */
+.money{display:inline-block}
+@media (min-width:601px){
+  .pricing{flex-direction:row;gap:3.5cqw;margin-bottom:4cqw}
+  .pricing .rows{margin:0;min-width:0}
+  .pricing .row{gap:2cqw}
+  .pricing .row b{flex:none;font-size:calc(3.65cqw*var(--fit,1));width:31cqw;text-align:right}
+  .pricing .row>div{flex:1;min-width:0;font-size:calc(3.3cqw*var(--fit,1))}
+  .pricing+.rate{min-height:2.9em}   /* room for the longer note, so the table never moves */
+  .pricing .cur{flex-direction:column;justify-content:flex-start;margin:0;width:11.5cqw;border-left:1px solid rgba(236,63,43,.45)}
+  .pricing .cur button{flex:1;height:auto;width:100%;text-align:left;padding-left:3cqw;border:0;position:relative;font-size:max(11px,2.4cqw);transition:padding .3s,opacity .3s,color .3s}
+  .pricing .cur button::before{content:'';position:absolute;left:-2px;top:50%;height:0;width:3px;background:var(--red);transition:height .3s,top .3s}
+  .pricing .cur button[aria-pressed=true]{padding-left:4.4cqw}
+  .pricing .cur button[aria-pressed=true]::before{height:60%;top:20%}
+}

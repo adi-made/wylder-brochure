@@ -103,6 +103,14 @@
     if (v >= 1e6) { v /= 1e6; return SIGN[cur] + v.toFixed(v < 100 ? 1 : 0) + ' million'; }
     var step = v >= 1e4 ? 50 : 10; return SIGN[cur] + (Math.round(v / step) * step).toLocaleString('en-AU');
   }
+  function show(k) {
+    if (k === cur) return;
+    cur = k; prices();
+    if (calm) return;
+    [].forEach.call(document.querySelectorAll('.on-view .pricing .money'), function (m, i) {
+      m.animate([{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: i * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    });
+  }
   function prices() {
     var root = $('#book'); if (!root) return;
     var on = new Date(RATES.date + 'T00:00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -171,7 +179,10 @@
     [].forEach.call(book.querySelectorAll('.cur'), function (c) {
       Object.keys(SIGN).forEach(function (k) {
         var x = document.createElement('button'); x.type = 'button'; x.textContent = k;
-        x.addEventListener('click', function () { cur = k; try { localStorage.setItem('wylder-currency', k); } catch (e) {} prices(); });
+        /* a mouse only has to point at a currency; a tap or the keyboard picks it too, and is remembered */
+        x.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(k); });
+        x.addEventListener('focus', function () { if (x.matches(':focus-visible')) show(k); });
+        x.addEventListener('click', function () { show(k); try { localStorage.setItem('wylder-currency', k); } catch (e) {} });
         c.appendChild(x);
       });
     });
@@ -196,6 +207,9 @@
       ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && !n.__real && n.classList.contains('page')) n.classList.add('leafback'); }); });
     }).observe(book, { childList: true, subtree: true });
     reversing = false; easeRelease(); turnBackProperly();
+    /* pointing at the price table must not lift the page corner */
+    var move = flip.userMove;
+    flip.userMove = function (pos, touch) { return move.call(flip, !touch && onPrices ? { x: pw / 2, y: ph / 2 } : pos, touch); };
     flip.on('flip', mark);
     setTimeout(function () { wake(book); }, 3500);
     if (frac) flip.turnToPage(Math.min(total - 1, Math.round(frac * (total - 1))));
@@ -272,6 +286,8 @@
     flip.__fc = fc;
   }
   function turn(d) { if (!flip || flip.getState() !== 'read') return; if (d > 0) flip.flipNext(); else flip.flipPrev(); }
+  var onPrices = false;
+  addEventListener('mousemove', function (e) { onPrices = !e.buttons && !!(e.target.closest && e.target.closest('.pricing')); }, true);
   var LIVE = 'a,button,input,select,textarea,label';
   host.addEventListener('mousedown', function (e) { if (e.target.closest(LIVE)) e.stopPropagation(); }, true);
   /* a tap also fires a pretend mouse move, which would lift the page corner over the button being tapped */

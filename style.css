@@ -90,8 +90,9 @@ em{font-style:normal;color:var(--red)}
 .copy p,.copy .label{text-shadow:0 0 10px rgba(0,0,0,.8)}
 .half{position:absolute;top:0;height:100%;width:200%;object-fit:cover}
 .L .half{left:0}.R .half{left:-100%}
-.on-view .half,.on-view .full{animation:settle 5s cubic-bezier(.2,.6,.2,1) both}
-@keyframes settle{from{transform:scale(1.07)}}
+/* full-page pictures: start exactly as they lie on the page, then a slow, soft zoom in */
+.on-view .half,.on-view .full,.on-view .sitepic,.on-view .pic img{animation:softzoom 12s cubic-bezier(.45,.05,.4,1) forwards;will-change:transform}
+@keyframes softzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
 .wm{position:absolute;top:8cqw;right:9cqw;width:26cqw;z-index:2}
 
 .esc{position:absolute;inset:0;color:var(--red);font-family:Eros,'Globe Gothic',serif;font-weight:400;font-size:47cqw;line-height:.86;letter-spacing:-.02em;text-align:center;z-index:2;display:flex;flex-direction:column;justify-content:center;width:200%}

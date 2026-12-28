@@ -5,7 +5,8 @@
 var IMP = '<div class="imp">Artist impression</div>';
 var IMPS = '<div class="imp">Artist impressions</div>';
 var FOOT = '<div class="run">The Wylder &nbsp;·&nbsp; Canggu Bali</div>';
-function fig(img, name, text) { return '<figure><div class="ph"><img src="media/' + img + '.webp" alt="' + name + '"></div><figcaption>' + name + '</figcaption>' + (text ? '<p>' + text + '</p>' : '') + '</figure>'; }
+/* pos = which part of the photo shows, from 0% (left) to 100% (right) */
+function fig(img, name, text, pos) { return '<figure><div class="ph"><img src="media/' + img + '.webp" alt="' + name + '"' + (pos ? ' style="object-position:' + pos + ' center"' : '') + '></div><figcaption>' + name + '</figcaption>' + (text ? '<p>' + text + '</p>' : '') + '</figure>'; }
 function logo(name, w) { return '<img src="media/logo-' + name + '.png" alt="" style="width:' + w + '%">'; }
 /* supplied as black artwork, shown in the page's cream the way wylderbali.com shows them */
 function mask(name, w, ratio) { return '<div class="mask" style="width:' + w + '%;aspect-ratio:' + ratio + ';-webkit-mask-image:url(media/logo-' + name + '.png);mask-image:url(media/logo-' + name + '.png)"></div>'; }
@@ -65,7 +66,7 @@ var PAGES = [
       fig('room-standard', 'Standard Room', 'The contemporary hotel room, designed for solo travellers and couples.') +
       fig('room-premium', 'Premium Room', 'More room to lounge and settle in, with natural light, layered textures and more privacy.') + IMPS + '</div>' },
   { type: 'page', cls: 'black', html: '<div class="pad rooms"><div class="pair">' +
-      fig('room-loft', 'Loft', 'A double-height living space with a private mezzanine bedroom above.') +
+      fig('room-loft', 'Loft', 'A double-height living space with a private mezzanine bedroom above.', '18%') +
       fig('room-suite', '1 Bedroom Suite', 'A separate bedroom with generous living and dining spaces, made for longer stays.') + '</div>' +
       fig('room-penthouse', '2 Bedroom Penthouse', 'Two private bedrooms, expansive living, dining and kitchen spaces, and a private outdoor area and pool.') + IMPS + '</div>' },
 

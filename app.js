@@ -4,11 +4,13 @@
   var flip = null, ids = {}, total = 0, sizeKey = '', reversing = false, answers = {};
   $('#hero .cover').innerHTML = COVER;
 
-  /* welcome > quick cuts > magazine */
+  /* welcome > opening film > magazine */
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  ['resort', 'couple', 'escape', 'lobby', 'am-speakeasy', 'g-pool', 'stay', 'g-dusk'].forEach(function (n) {
-    var i = new Image(); i.src = 'media/' + n + '.webp'; i.alt = ''; flick.appendChild(i);
-  });
+  var film = $('#film');
+  if (!calm) {   /* starts loading while the welcome screen is up; upright screens get the tall cut */
+    var cut = innerHeight > innerWidth ? 'opening-phone' : 'opening';
+    film.poster = 'media/' + cut + '.webp'; film.src = 'media/' + cut + '.mp4';
+  }
   function press(el, fn) {
     el.addEventListener('click', fn);
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
@@ -19,15 +21,21 @@
     gate.classList.remove('on');
     if (calm) { scene.classList.add('on'); return; }
     flick.classList.add('on');
-    var im = flick.children, k = 0;
-    im[0].classList.add('on');
-    var t = setInterval(function () {
-      im[k].classList.remove('on'); k++;
-      if (k < im.length) { im[k].classList.add('on'); return; }
-      clearInterval(t); im[k - 1].classList.add('on');
-      scene.classList.add('on'); flick.classList.remove('on');
-    }, 280);
+    film.play().catch(finish);
+    /* a slow connection never leaves the reader waiting: no progress for 5 seconds moves on */
+    var seen = -1;
+    watch = setInterval(function () { if (film.currentTime === seen) finish(); seen = film.currentTime; }, 5000);
   });
+  var watch = 0, done = false;
+  function finish() {
+    if (done) return; done = true;
+    clearInterval(watch);
+    scene.classList.add('on'); flick.classList.remove('on');
+    setTimeout(function () { film.pause(); }, 1000);
+  }
+  film.addEventListener('ended', finish);
+  film.addEventListener('error', function () { if (begun) finish(); });
+  $('#skip').addEventListener('click', finish);
 
   /* pages: a spread becomes two pages side by side, or one page on an upright screen */
   function pageEl(cls, html, id) {

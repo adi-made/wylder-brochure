@@ -318,3 +318,10 @@ blockquote{font-size:calc(7cqw*var(--fit,1));line-height:1.16}
   .pricing .cur button[aria-pressed=true]{padding-left:4.4cqw}
   .pricing .cur button[aria-pressed=true]::before{height:60%;top:20%}
 }
+
+/* phone numbers on the contact page and back cover, and the opening year */
+.call{font-size:calc(max(15px,3cqw)*var(--fit,1));line-height:1.5}
+.call a,.tel a{color:var(--cream);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.25em;padding:.35em 0}
+.call+.small{margin-top:2.4cqw}
+.tel{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em 1.6em;margin-top:2.4cqw;font-size:max(15px,2.9cqw)}
+.soon span{display:block;margin-top:2cqw;font-size:max(11px,2.9cqw);color:var(--cream)}

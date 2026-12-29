@@ -24,10 +24,15 @@ em{font-style:normal;color:var(--red)}
 #gate p{font-family:Eros,'Globe Gothic',serif;font-weight:300;font-size:clamp(24px,2.6vw,34px);margin:44px 0}
 
 #flick{z-index:20;background:#000}
-#film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#skip{position:absolute;right:20px;bottom:max(20px,env(safe-area-inset-bottom));padding:12px 22px 11px 25px;font-size:11px;background:rgba(0,0,0,.55)}
-#skip:hover{background:var(--red)}
+#film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* fill the screen only where the film's titles stay whole */
+@media (min-aspect-ratio:3/2) and (max-aspect-ratio:2/1){#film{object-fit:cover}}
+.filmctl{position:absolute;right:20px;bottom:max(20px,env(safe-area-inset-bottom));display:flex;gap:8px}
+.filmctl .pill{padding:12px 22px 11px 25px;font-size:11px;background:rgba(0,0,0,.55)}
+#flick .pill:hover{background:rgba(0,0,0,.55);color:var(--cream)}
+@media (hover:hover){#flick .pill:hover{background:var(--red);color:#000}}
 #flick>.imp{left:20px;right:auto;bottom:max(26px,env(safe-area-inset-bottom));font-size:9px;padding:.8em 1.1em .65em 1.3em;background:rgba(0,0,0,.5);text-shadow:none}
+@media (max-width:480px){#flick>.imp{bottom:auto;top:max(20px,env(safe-area-inset-top))}}
 
 #scene{z-index:10;overflow:hidden}
 #scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 26s ease-in-out infinite alternate}

@@ -7,9 +7,8 @@
   /* welcome > opening film > magazine */
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var film = $('#film');
-  if (!calm) {   /* starts loading while the welcome screen is up; upright screens get the tall cut */
-    var cut = innerHeight > innerWidth ? 'opening-phone' : 'opening';
-    film.poster = 'media/' + cut + '.webp'; film.src = 'media/' + cut + '.mp4';
+  if (!calm) {   /* starts loading while the welcome screen is up; phones get the lighter file */
+    film.poster = 'media/film.webp'; film.src = 'media/' + (Math.min(innerWidth, innerHeight) < 600 ? 'film-phone' : 'film') + '.mp4';
   }
   function press(el, fn) {
     el.addEventListener('click', fn);
@@ -21,7 +20,8 @@
     gate.classList.remove('on');
     if (calm) { scene.classList.add('on'); return; }
     flick.classList.add('on');
-    film.play().catch(finish);
+    /* plays with its sound; if the browser refuses sound, it plays silent */
+    film.play().catch(function () { if (done) return; film.muted = true; film.play().catch(finish); });
     /* a slow connection never leaves the reader waiting: no progress for 5 seconds moves on */
     var seen = -1;
     watch = setInterval(function () { if (film.currentTime === seen) finish(); seen = film.currentTime; }, 5000);
@@ -31,11 +31,15 @@
     if (done) return; done = true;
     clearInterval(watch);
     scene.classList.add('on'); flick.classList.remove('on');
+    var fade = setInterval(function () { film.volume = Math.max(0, film.volume - .1); if (!film.volume) clearInterval(fade); }, 80);
+    setTimeout(function () { clearInterval(fade); }, 1000);
     setTimeout(function () { film.pause(); }, 1000);
   }
   film.addEventListener('ended', finish);
   film.addEventListener('error', function () { if (begun) finish(); });
   $('#skip').addEventListener('click', finish);
+  $('#sound').addEventListener('click', function () { film.muted = !film.muted; });
+  film.addEventListener('volumechange', function () { $('#sound').textContent = film.muted ? 'Sound on' : 'Sound off'; });
 
   /* pages: a spread becomes two pages side by side, or one page on an upright screen */
   function pageEl(cls, html, id) {
